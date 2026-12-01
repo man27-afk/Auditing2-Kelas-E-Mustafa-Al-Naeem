@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arsitektur Workflow Audit Sampling - Arens Bab 15</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F8F9FA;
+      --paper-card: #FFFFFF;
+      --ink: #0F172A;
+      --ink-secondary: #334155;
+      --muted: #64748B;
+      --rule: #E2E8F0;
+      --rule-accent: #CBD5E1;
+      --accent: #EB6C36;
+      --accent-tint: #FFF7ED;
+      --accent-border: #FDBA74;
+      --success: #10B981;
+      --success-tint: #ECFDF5;
+      --warning: #F59E0B;
+      --warning-tint: #FEF3C7;
+      --danger: #EF4444;
+      --danger-tint: #FEF2F2;
+      --font-title: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Geist Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .diagram-container {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 32px;
+      max-width: 1260px;
+      width: 100%;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+    }
+
+    .header {
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .header-titles h1 {
+      font-family: var(--font-title);
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .header-titles p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .header-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: var(--paper);
+      border: 1px solid var(--rule-accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* SVG Text Styling */
+    .title-text { font-family: var(--font-sans); font-size: 13px; font-weight: 600; fill: var(--ink); }
+    .subtitle-text { font-family: var(--font-sans); font-size: 11px; fill: var(--muted); }
+    .mono-text { font-family: var(--font-mono); font-size: 10px; fill: var(--ink-secondary); }
+    .tag-text { font-family: var(--font-mono); font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .edge-label { font-family: var(--font-mono); font-size: 9.5px; font-weight: 500; fill: var(--ink-secondary); }
+    
+    .footer-note {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--rule);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .footer-note span strong {
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+
+<div class="diagram-container">
+  <div class="header">
+    <div class="header-titles">
+      <h1>Arsitektur Workflow Audit Sampling (Arens Chapter 15)</h1>
+      <p>Kerangka Kerja Integrated OBE & SPAP: Pengujian Pengendalian & Substantif Transaksi</p>
+    </div>
+    <div class="header-badge">Universal OBE Framework</div>
+  </div>
+
+  <svg viewBox="0 0 1180 740" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Arrow Markers -->
+      <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#64748B" />
+      </marker>
+      <marker id="arrow-accent" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#EB6C36" />
+      </marker>
+      <marker id="arrow-danger" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#EF4444" />
+      </marker>
+      <marker id="arrow-success" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#10B981" />
+      </marker>
+    </defs>
+
+    <!-- Background Canvas -->
+    <rect width="100%" height="100%" fill="#FFFFFF" rx="8"/>
+
+    <!-- PHASE 1: PLANNING (BLOCK 1) -->
+    <g transform="translate(20, 20)">
+      <!-- Phase Container -->
+      <rect x="0" y="0" width="270" height="680" fill="#F8F9FA" stroke="#E2E8F0" stroke-width="1" rx="8"/>
+      <rect x="0" y="0" width="270" height="36" fill="#334155" rx="8"/>
+      <rect x="0" y="26" width="270" height="10" fill="#334155"/>
+      <text x="14" y="22" class="tag-text" fill="#FFFFFF">PHASE 1: PERENCANAAN (STEPS 1–9)</text>
+
+      <!-- Step 1-3 -->
+      <rect x="15" y="50" width="240" height="90" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" rx="6"/>
+      <text x="25" y="70" class="tag-text" fill="#64748B">LANGKAH 1 - 3</text>
+      <text x="25" y="88" class="title-text">Tujuan & Atribut Audit</text>
+      <text x="25" y="106" class="subtitle-text">• Tetapkan Tujuan Pengujian Transaksi</text>
+      <text x="25" y="122" class="subtitle-text">• Definisi Atribut & Kondisi Deviasi</text>
+
+      <!-- Step 4-5 -->
+      <rect x="15" y="155" width="240" height="90" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" rx="6"/>
+      <text x="25" y="175" class="tag-text" fill="#64748B">LANGKAH 4 - 5</text>
+      <text x="25" y="193" class="title-text">Populasi & Unit Sampling</text>
+      <text x="25" y="211" class="subtitle-text">• Verifikasi Kelengkapan Populasi (N)</text>
+      <text x="25" y="227" class="subtitle-text">• Identifikasi Dokumen / No. Faktur</text>
+
+      <!-- Step 6-8 -->
+      <rect x="15" y="260" width="240" height="150" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" rx="6"/>
+      <text x="25" y="280" class="tag-text" fill="#64748B">LANGKAH 6 - 8</text>
+      <text x="25" y="298" class="title-text">Parameter Sampling Audit</text>
+      <text x="25" y="320" class="mono-text">• TER  : Tolerable Exception Rate (5%)</text>
+      <text x="25" y="338" class="mono-text">• ARO  : Risk of Overreliance (Low/5%)</text>
+      <text x="25" y="356" class="mono-text">• EPER : Estimated Pop. Exception Rate</text>
+      <text x="25" y="378" class="subtitle-text" font-style="italic">Presisi = TER - EPER</text>
+
+      <!-- Step 9 -->
+      <rect x="15" y="425" width="240" height="85" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5" rx="6"/>
+      <text x="25" y="445" class="tag-text" fill="#EB6C36">LANGKAH 9: OUTPUT INITIAL</text>
+      <text x="25" y="465" class="title-text" fill="#0F172A">Penetapan Sample Size (n)</text>
+      <text x="25" y="485" class="mono-text" fill="#EB6C36">Formula / Tabel Binomial (e.g. n=100)</text>
+
+      <!-- Connectors Phase 1 internal -->
+      <path d="M 135 140 L 135 155" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <path d="M 135 245 L 135 260" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <path d="M 135 410 L 135 425" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+    </g>
+
+    <!-- PHASE 2: EXECUTION (STEPS 10-11) -->
+    <g transform="translate(320, 20)">
+      <rect x="0" y="0" width="250" height="680" fill="#F8F9FA" stroke="#E2E8F0" stroke-width="1" rx="8"/>
+      <rect x="0" y="0" width="250" height="36" fill="#334155" rx="8"/>
+      <rect x="0" y="26" width="250" height="10" fill="#334155"/>
+      <text x="14" y="22" class="tag-text" fill="#FFFFFF">PHASE 2: EKSEKUSI (STEPS 10–11)</text>
+
+      <!-- Step 10 -->
+      <rect x="15" y="155" width="220" height="110" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" rx="6"/>
+      <text x="25" y="175" class="tag-text" fill="#64748B">LANGKAH 10</text>
+      <text x="25" y="193" class="title-text">Pemilihan Sampel</text>
+      <text x="25" y="211" class="subtitle-text">• Metode Probabilistik / Acak</text>
+      <text x="25" y="227" class="subtitle-text">• Random Generator / Sistematis</text>
+      <text x="25" y="243" class="mono-text" fill="#64748B">Hindari Nonsampling Bias</text>
+
+      <!-- Step 11 -->
+      <rect x="15" y="412" width="220" height="110" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" rx="6"/>
+      <text x="25" y="432" class="tag-text" fill="#64748B">LANGKAH 11</text>
+      <text x="25" y="450" class="title-text">Pengujian Prosedur Audit</text>
+      <text x="25" y="468" class="subtitle-text">• Verifikasi Bukti Transaksi</text>
+      <text x="25" y="484" class="subtitle-text">• Hitung Jumlah Deviasi (d)</text>
+      <text x="25" y="504" class="mono-text" fill="#EB6C36">SER = Deviasi (d) / n</text>
+
+      <path d="M 125 265 L 125 412" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+    </g>
+
+    <!-- Connector Phase 1 to Phase 2 -->
+    <path d="M 275 467 L 335 210" stroke="#EB6C36" stroke-width="1.5" fill="none" marker-end="url(#arrow-accent)"/>
+
+    <!-- PHASE 3: EVALUATION & DECISION (STEPS 12-14) -->
+    <g transform="translate(600, 20)">
+      <rect x="0" y="0" width="260" height="680" fill="#F8F9FA" stroke="#E2E8F0" stroke-width="1" rx="8"/>
+      <rect x="0" y="0" width="260" height="36" fill="#334155" rx="8"/>
+      <rect x="0" y="26" width="260" height="10" fill="#334155"/>
+      <text x="14" y="22" class="tag-text" fill="#FFFFFF">PHASE 3: EVALUASI & DECISION (STEPS 12–14)</text>
+
+      <!-- Step 12 -->
+      <rect x="15" y="60" width="230" height="110" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" rx="6"/>
+      <text x="25" y="80" class="tag-text" fill="#64748B">LANGKAH 12</text>
+      <text x="25" y="98" class="title-text">Kalkulasi CUER (Statistik)</text>
+      <text x="25" y="116" class="subtitle-text">Generalisasi Sampel ke Populasi</text>
+      <text x="25" y="134" class="mono-text">• Evaluasi Tabel ARO 5%</text>
+      <text x="25" y="152" class="mono-text" fill="#0F172A">CUER = SER + Sampling Risk</text>
+
+      <!-- Step 13 -->
+      <rect x="15" y="195" width="230" height="105" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" rx="6"/>
+      <text x="25" y="215" class="tag-text" fill="#64748B">LANGKAH 13</text>
+      <text x="25" y="233" class="title-text">Analisis Kualitatif Deviasi</text>
+      <text x="25" y="251" class="subtitle-text">• Cek Sifat: Klerikal vs Fraud</text>
+      <text x="25" y="267" class="subtitle-text">• Identifikasi Pola Transaksi</text>
+      <text x="25" y="283" class="subtitle-text" font-style="italic">Deteksi Override Manajemen</text>
+
+      <!-- Step 14: Decision Gate -->
+      <g transform="translate(15, 330)">
+        <polygon points="115,0 230,65 115,130 0,65" fill="#FFF7ED" stroke="#EB6C36" stroke-width="2"/>
+        <text x="115" y="52" class="tag-text" text-anchor="middle" fill="#EB6C36">LANGKAH 14: DECISION GATE</text>
+        <text x="115" y="72" class="title-text" text-anchor="middle" fill="#0F172A">Apakah CUER ≤ TER?</text>
+        <text x="115" y="88" class="mono-text" text-anchor="middle" fill="#64748B">(Akseptabilitas Populasi)</text>
+      </g>
+
+      <!-- Connectors Phase 3 internal -->
+      <path d="M 130 170 L 130 195" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <path d="M 130 300 L 130 330" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+    </g>
+
+    <!-- Connector Phase 2 to Phase 3 -->
+    <path d="M 555 467 L 615 115" stroke="#94A3B8" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+    <!-- PHASE 4: ACTION & ESCALATION PATHS -->
+    <g transform="translate(890, 20)">
+      <rect x="0" y="0" width="270" height="680" fill="#F8F9FA" stroke="#E2E8F0" stroke-width="1" rx="8"/>
+      <rect x="0" y="0" width="270" height="36" fill="#334155" rx="8"/>
+      <rect x="0" y="26" width="270" height="10" fill="#334155"/>
+      <text x="14" y="22" class="tag-text" fill="#FFFFFF">PHASE 4: RESPONS & MITIGASI</text>
+
+      <!-- PATH A: ACCEPTANCE -->
+      <rect x="15" y="60" width="240" height="100" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" rx="6"/>
+      <text x="25" y="80" class="tag-text" fill="#10B981">JALUR A: POPULASI DITERIMA</text>
+      <text x="25" y="98" class="title-text" fill="#065F46">Terima Pengendalian Internal</text>
+      <text x="25" y="116" class="subtitle-text" fill="#047857">• Pertahankan Assessed Control Risk (Low)</text>
+      <text x="25" y="132" class="subtitle-text" fill="#047857">• Lanjutkan Pengujian Substantif Sesuai Rencana</text>
+
+      <!-- PATH B: STANDARD DEVIATION LOOP -->
+      <rect x="15" y="220" width="240" height="210" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5" rx="6"/>
+      <text x="25" y="240" class="tag-text" fill="#B45309">JALUR B: REVISI & RESPON AUDIT (CUER > TER)</text>
+      <text x="25" y="258" class="title-text" fill="#78350F">Koreksi & Perluasan Pengujian</text>
+      <text x="25" y="280" class="subtitle-text" fill="#92400E">1. Revisi TER / ARO (Jika Konservatif)</text>
+      <text x="25" y="298" class="subtitle-text" fill="#92400E">2. Perluas Ukuran Sampel (Tambahan n)</text>
+      <text x="25" y="316" class="subtitle-text" fill="#92400E">3. Naikkan Control Risk ke "High"</text>
+      <text x="25" y="334" class="subtitle-text" fill="#92400E">4. Perluas Pengujian Rinci Saldo / Konfirmasi</text>
+      <text x="25" y="352" class="subtitle-text" fill="#92400E">5. Komunikasi Defisiensi ke Manajemen</text>
+      <rect x="25" y="368" width="220" height="48" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1" rx="4"/>
+      <text x="33" y="386" class="mono-text" fill="#B45309">Loop Trigger: Rekalkulasi CUER</text>
+      <text x="33" y="402" class="mono-text" fill="#B45309">setelah sampel diperluas</text>
+
+      <!-- PATH C: SYSTEM SHOCK / FRAUD CRISIS -->
+      <rect x="15" y="475" width="240" height="185" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5" rx="6"/>
+      <text x="25" y="495" class="tag-text" fill="#EF4444">JALUR C: SYSTEM SHOCK (BLOCK 3)</text>
+      <text x="25" y="513" class="title-text" fill="#991B1B">Protokol Krisis Forensik & Fraud</text>
+      <text x="25" y="533" class="subtitle-text" fill="#B91C1C">• Hentikan Audit Sampling Biasa</text>
+      <text x="25" y="551" class="subtitle-text" fill="#B91C1C">• Pengujian 100% via CAATs / Analytics</text>
+      <text x="25" y="569" class="subtitle-text" fill="#B91C1C">• Konfirmasi Positif 100% & Cutoff Test</text>
+      <text x="25" y="587" class="subtitle-text" fill="#B91C1C">• Rapat Darurat Komite Audit & Regulator</text>
+      <text x="25" y="605" class="subtitle-text" fill="#B91C1C">• Opini Tidak Wajar (Adverse ICFR)</text>
+      <text x="25" y="623" class="mono-text" fill="#991B1B">Atau Resign dari Perikatan Audit</text>
+    </g>
+
+    <!-- CONNECTORS FROM DECISION GATE TO PATHS -->
+    <!-- Path A (Yes) -->
+    <path d="M 830 395 L 860 395 L 860 110 L 890 110" stroke="#10B981" stroke-width="2" fill="none" marker-end="url(#arrow-success)"/>
+    <rect x="838" y="240" width="34" height="18" fill="#ECFDF5" stroke="#10B981" stroke-width="1" rx="3"/>
+    <text x="855" y="252" class="edge-label" text-anchor="middle" fill="#10B981">YA</text>
+
+    <!-- Path B (No - Standard) -->
+    <path d="M 830 395 L 890 325" stroke="#F59E0B" stroke-width="2" fill="none" marker-end="url(#arrow-accent)"/>
+    <rect x="838" y="350" width="40" height="18" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" rx="3"/>
+    <text x="858" y="362" class="edge-label" text-anchor="middle" fill="#B45309">TIDAK</text>
+
+    <!-- Path C (System Shock / Fraud) -->
+    <path d="M 730 460 L 730 567 L 890 567" stroke="#EF4444" stroke-width="2" stroke-dasharray="4,4" fill="none" marker-end="url(#arrow-danger)"/>
+    <rect x="745" y="548" width="120" height="18" fill="#FEF2F2" stroke="#EF4444" stroke-width="1" rx="3"/>
+    <text x="805" y="561" class="edge-label" text-anchor="middle" fill="#EF4444">FRAUD / SHOCK EVENT</text>
+
+    <!-- LOOP BACK CONNECTOR FROM PATH B TO PHASE 1 / PHASE 2 -->
+    <path d="M 1010 430 L 1010 660 L 445 660 L 445 522" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5,3" fill="none" marker-end="url(#arrow-accent)"/>
+    <rect x="680" y="648" width="130" height="20" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1" rx="4"/>
+    <text x="745" y="662" class="edge-label" text-anchor="middle" fill="#B45309">Loop: Tambah Ukuran Sampel (n)</text>
+
+  </svg>
+
+  <div class="footer-note">
+    <span><strong>Ringkasan Metrik:</strong> TER (Tolerable Exception Rate) = 5.0% | ARO (Risk of Overreliance) = 5.0% (Low) | CUER Normal = 4.7% (Terima) vs Anomali Loop CUER = 16.4% (Tolak)</span>
+    <span><strong>Standar Evaluasi:</strong> Arens et al. (2023) Ch. 15 & SPAP / AICPA Audit Sampling Guide</span>
+  </div>
+</div>
+
+</body>
+</html>
